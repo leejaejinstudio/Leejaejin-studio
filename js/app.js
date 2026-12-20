@@ -125,9 +125,9 @@ function renderChrome() {
   const header = document.createElement('header');
   header.className = 'site-header';
   header.innerHTML = `<div class="site-header__in">
-    <a class="logo" href="index.html" aria-label="${esc(SITE.name)} 홈"><span class="logo__mark" aria-hidden="true">LJ</span><span>${esc(SITE.name)}</span></a>
+    <a class="logo logo--text" href="index.html" aria-label="${esc(SITE.name)} 홈"><span>${esc(SITE.en || SITE.name)}</span></a>
+    <nav class="site-nav" aria-label="상단 메뉴">${items.filter((it) => it.key !== 'notes').map((it) => `<a href="${it.href}"${it.key === cur ? ' aria-current="page"' : ''}>${esc(it.key === 'about' ? 'ABOUT' : it.label)}</a>`).join('')}</nav>
     <div class="header-actions">
-      <a class="btn btn--primary header-cta" href="contact.html">촬영 문의</a>
       <button class="icon-btn menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">${ICON.menu}</button>
     </div></div>`;
   const drawer = document.createElement('div');
@@ -229,12 +229,18 @@ function initHome() {
   track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); } if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); } });
   sync();
 
-  /* 벤토 그리드 */
+  /* 사진 그리드: 모서리 없는 정사각 타일 3열. 카테고리마다 한 줄 = 글자 타일 1 + 사진 2 (글자 타일 위치는 줄마다 돌아간다) */
   $('#bento').innerHTML = CATEGORIES.map((c, i) => {
     const empty = c.projects.length === 0;
-    return `<a class="tile tile--${c.tile}${empty ? ' tile--dark' : ''} reveal" style="--i:${i}" href="${catUrl(c.key)}" aria-label="${esc(c.ko)} ${empty ? '준비 중' : cutCount(c) + '컷'} 보러 가기">
-      <img src="${esc(c.cover)}" alt="" loading="lazy" decoding="async">
-      <span class="tile__label"><span><span class="tile__en">${esc(c.en)}</span><span class="tile__ko">${esc(c.ko)}</span></span><span class="tile__count">${empty ? '준비 중' : cutCount(c) + ' cuts'}</span></span></a>`;
+    const pics = [...new Set([c.cover, ...c.projects.flatMap((p) => p.cuts)].filter(Boolean))].slice(0, 2);
+    while (pics.length < 2) pics.push('');
+    const href = catUrl(c.key), n = cutCount(c);
+    const label = `${c.en} ${c.ko}`;
+    const text = `<a class="tile tile--text reveal" style="--i:${i}" href="${href}" aria-label="${esc(c.ko)} ${empty ? '준비 중' : n + '컷'} 보러 가기"><span class="tile__en">${esc(c.en)}</span><span class="tile__ko">${esc(c.ko)}</span></a>`;
+    const photo = (src, k) => `<a class="tile tile--photo${src ? '' : ' tile--dark'} reveal" style="--i:${i}" href="${href}" aria-label="${esc(c.ko)} ${empty ? '준비 중' : n + '컷'} 보러 가기">${src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">` : ''}<span class="tile__hover" aria-hidden="true"><span class="tile__en">${esc(c.en)}</span><span class="tile__ko">${esc(c.ko)}</span></span></a>`;
+    const cells = [photo(pics[0], 0), photo(pics[1], 1)];
+    cells.splice(i % 3, 0, text);
+    return cells.join('');
   }).join('');
 
   /* 노트 카드 */
@@ -526,7 +532,7 @@ function initCursor() {
   if (reduceMotion || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const cur = document.createElement('div'); cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<span></span>'; document.body.append(cur);
   const label = cur.firstChild; let x = -200, y = -200, cx = x, cy = y, seen = false;
-  const MAP = [['.tile', 'VIEW'], ['.cut', 'ZOOM'], ['.note-card', 'READ']];
+  const MAP = [['.cut', 'ZOOM'], ['.note-card', 'READ']];
   addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; if (!seen) { seen = true; cx = x; cy = y; } }, { passive: true });
   document.addEventListener('pointerover', (e) => {
     const m = MAP.find(([sel]) => e.target.closest(sel));
