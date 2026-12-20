@@ -479,6 +479,10 @@ function initCurtain() {
   const ease = 'cubic-bezier(.7,0,.2,1)';
   c.style.visibility = 'visible';
   const enter = c.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 750, delay: 150, easing: ease, fill: 'both' });   // both: 시작 전 대기 동안에도 화면을 덮어 깜빡임이 없다
+  enter.pause();   // 글꼴과 첫 사진이 준비된 뒤에 걷는다 (덜 그려진 화면이 비치지 않게)
+  const firstImg = $('.hero__slide img, .post-hero img, .project .img-frame img');
+  const imgReady = firstImg && !firstImg.complete ? new Promise((r) => { firstImg.addEventListener('load', r, { once: true }); firstImg.addEventListener('error', r, { once: true }); }) : Promise.resolve();
+  Promise.race([Promise.all([document.fonts ? document.fonts.ready : 0, imgReady]), new Promise((r) => setTimeout(r, 1500))]).then(() => enter.play());
   document.documentElement.classList.remove('curtain-in');   // 들어올 때 HTML이 먼저 깔아둔 검은 화면을 이 커튼이 이어받는다
   const hide = () => { c.style.visibility = 'hidden'; };
   enter.onfinish = hide; setTimeout(hide, 1600);   // 안전장치: 커튼이 화면을 가린 채 남지 않게
