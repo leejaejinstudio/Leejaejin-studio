@@ -475,13 +475,14 @@ function initWipe() {
 function initCurtain() {
   const c = document.createElement('div'); c.className = 'curtain'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<span class="curtain__mark">LJ</span>';
   document.body.append(c);
-  if (reduceMotion || !c.animate) return;
+  if (reduceMotion || !c.animate) { document.documentElement.classList.remove('curtain-in'); return; }
   const ease = 'cubic-bezier(.7,0,.2,1)';
   c.style.visibility = 'visible';
-  const enter = c.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 750, delay: 150, easing: ease, fill: 'forwards' });
+  const enter = c.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 750, delay: 150, easing: ease, fill: 'both' });   // both: 시작 전 대기 동안에도 화면을 덮어 깜빡임이 없다
+  document.documentElement.classList.remove('curtain-in');   // 들어올 때 HTML이 먼저 깔아둔 검은 화면을 이 커튼이 이어받는다
   const hide = () => { c.style.visibility = 'hidden'; };
   enter.onfinish = hide; setTimeout(hide, 1600);   // 안전장치: 커튼이 화면을 가린 채 남지 않게
-  addEventListener('pageshow', (e) => { if (e.persisted) hide(); });
+  addEventListener('pageshow', (e) => { if (e.persisted) { hide(); document.documentElement.classList.remove('curtain-in'); } });
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest('a[href]'); if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
