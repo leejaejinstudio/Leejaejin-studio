@@ -1,0 +1,86 @@
+{
+  "en": "FASHION",
+  "ko": "패션",
+  "cover": "assets/uploads/fashion-1-3.jpg",
+  "intro": "샘플 소개 글입니다. 룩북과 캠페인 촬영에서 옷의 결과 분위기를 담는 방식을 두세 줄로 적습니다.",
+  "projects": [
+    {
+      "name": "ALOL",
+      "desc": "",
+      "columns": "auto",
+      "photos": [
+        "assets/uploads/fashion-1-1.jpg",
+        "assets/uploads/fashion-1-2.jpg",
+        "assets/uploads/fashion-1-3.jpg",
+        "assets/uploads/fashion-1-4.jpg",
+        "assets/uploads/fashion-1-5.jpg",
+        "assets/uploads/fashion-1-6.jpg"
+      ]
+    },
+    {
+      "name": "CRESSON",
+      "desc": "",
+      "columns": "auto",
+      "photos": [
+        "assets/uploads/fashion-2-1.jpg",
+        "assets/uploads/fashion-2-2.jpg",
+        "assets/uploads/fashion-2-3.jpg",
+        "assets/uploads/fashion-2-4.jpg",
+        "assets/uploads/fashion-2-5.jpg",
+        "assets/uploads/fashion-2-6.jpg"
+      ]
+    },
+    {
+      "name": "MOI",
+      "desc": "",
+      "columns": "auto",
+      "photos": [
+        "assets/uploads/fashion-3-1.jpg",
+        "assets/uploads/fashion-3-2.jpg",
+        "assets/uploads/fashion-3-3.jpg",
+        "assets/uploads/fashion-3-4.jpg",
+        "assets/uploads/fashion-3-5.jpg",
+        "assets/uploads/fashion-3-6.jpg"
+      ]
+    },
+    {
+      "name": "UNMUTE",
+      "desc": "",
+      "columns": "auto",
+      "photos": [
+        "assets/uploads/fashion-4-1.jpg",
+        "assets/uploads/fashion-4-2.jpg",
+        "assets/uploads/fashion-4-3.jpg",
+        "assets/uploads/fashion-4-4.jpg",
+        "assets/uploads/fashion-4-5.jpg",
+        "assets/uploads/fashion-4-6.jpg"
+      ]
+    },
+    {
+      "name": "BJOUE",
+      "desc": "",
+      "columns": "auto",
+      "photos": [
+        "assets/uploads/fashion-5-1.jpg",
+        "assets/uploads/fashion-5-2.jpg",
+        "assets/uploads/fashion-5-3.jpg",
+        "assets/uploads/fashion-5-4.jpg",
+        "assets/uploads/fashion-5-5.jpg",
+        "assets/uploads/fashion-5-6.jpg"
+      ]
+    },
+    {
+      "name": "HIBISCUS BLOOM",
+      "desc": "",
+      "columns": "auto",
+      "photos": [
+        "assets/uploads/fashion-6-1.jpg",
+        "assets/uploads/fashion-6-2.jpg",
+        "assets/uploads/fashion-6-3.jpg",
+        "assets/uploads/fashion-6-4.jpg",
+        "assets/uploads/fashion-6-5.jpg",
+        "assets/uploads/fashion-6-6.jpg"
+      ]
+    }
+  ]
+}

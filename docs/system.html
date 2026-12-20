@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>디자인 시스템 | 이재진 스튜디오</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .demo-hover.btn--primary { background: var(--accent); }
+  .demo-pressed { transform: scale(.97); }
+  .demo-focus { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .fix-table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  .fix-table th, .fix-table td { text-align: left; vertical-align: top; padding: 14px 12px; border-bottom: 1px solid var(--line); }
+  .fix-table th { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-sub); }
+  .fix-table td:first-child { font-weight: 700; white-space: nowrap; color: var(--accent); }
+  .table-scroll { overflow-x: auto; }
+  .demo-field-group { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+<script src="../js/app.js" defer></script>
+</head>
+<body data-page="system">
+<main id="main" tabindex="-1">
+  <header class="page-head wrap">
+    <p class="eyebrow">Design system</p>
+    <h1 class="h1" style="margin-top:16px">디자인 시스템 시트</h1>
+    <hr class="rule">
+    <p class="lede">비주얼 스타일은 미니멀 + 스위스 스타일 하나만 씁니다. 모든 색, 글자, 간격은 이 시트의 이름으로만 사용합니다.</p>
+  </header>
+
+  <div class="wrap">
+
+    <section class="sheet-block">
+      <h2 class="h2">레퍼런스의 문제 6가지와 수정</h2>
+      <div class="table-scroll"><table class="fix-table">
+        <thead><tr><th>#</th><th>레퍼런스(spray-studio.kr)의 문제</th><th>수정: UI 이름</th><th>구현 위치</th></tr></thead>
+        <tbody>
+          <tr><td>①</td><td>메뉴 7개와 홈 타일 9개가 서로 달라, 메뉴에 없는 페이지가 생김</td><td>탭 바 + 오버레이 메뉴 + 벤토 그리드가 <strong>같은 목록</strong>에서 생성됨. 현재 위치는 aria-current 밑줄로 표시</td><td>js/app.js CATEGORIES</td></tr>
+          <tr><td>②</td><td>FRESH 상세가 FOOD 내용을 그대로 복제, 빈 카테고리 처리 없음 (지금 사이트는 4개 카테고리가 모두 채워져 있음)</td><td>상황별 빈 상태 화면 + 다음에 누를 것 2개(문의 / 다른 작업 보기)</td><td>빈 상태 화면(코드에 포함)</td></tr>
+          <tr><td>③</td><td>글 상세가 막다른 길, 기본 댓글 폼이 노출됨</td><td>읽기 진행 바 + 이전/다음 글 카드 + 문의 CTA 카드. 댓글 폼 삭제</td><td>note.html?id=1</td></tr>
+          <tr><td>④</td><td>문의에 폼이 없고 전화 링크(tel:)도 없음</td><td>라벨 + 인라인 에러 + 선택 칩 + 스테퍼 + 글자 수 카운터 + 성공 상태. 모바일 하단 고정 버튼(전화/문의)</td><td>contact.html</td></tr>
+          <tr><td>⑤</td><td>작업 상세가 46,000px 세로로 쭉 이어지고 콜라주 한 장씩만 보임</td><td>프로젝트 점프 칩(스티키) + 메이슨리 + 6컷 후 더보기 + 라이트박스(썸네일 스트립, 스와이프)</td><td>works.html?cat=fashion</td></tr>
+          <tr><td>⑥</td><td>상태 없는 요소, 이미지 로딩 중 빈 화면, 스크롤 등장 전 빈 영역</td><td>버튼 8상태, 스켈레톤 + 블러 업 로딩, 첫 화면은 항상 보이는 페이드 업 + 안전장치</td><td>css/style.css §4 §7 §14</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="sheet-block">
+      <h2 class="h2">색 토큰 (역할 이름)</h2>
+      <div class="swatches">
+        <div class="swatch"><i style="background:var(--bg)"></i><span>--bg 배경색<br>#FFFFFF</span></div>
+        <div class="swatch"><i style="background:var(--surface)"></i><span>--surface 표면색<br>#F3F3F1</span></div>
+        <div class="swatch"><i style="background:var(--ink)"></i><span>--ink 글자색<br>#111111</span></div>
+        <div class="swatch"><i style="background:var(--ink-sub)"></i><span>--ink-sub 보조 글자색<br>#555555</span></div>
+        <div class="swatch"><i style="background:var(--accent)"></i><span>--accent 포인트색<br>#1F4BFF</span></div>
+        <div class="swatch"><i style="background:var(--error)"></i><span>--error 오류색<br>#B42318</span></div>
+        <div class="swatch"><i style="background:var(--ok)"></i><span>--ok 성공색<br>#0E7A4B</span></div>
+        <div class="swatch"><i style="background:var(--dark)"></i><span>--dark 어두운 면<br>#141618</span></div>
+      </div>
+      <p class="caption" style="margin-top:16px">포인트색은 하나만 씁니다. 선택됨, 핵심 번호, 밑줄에만 사용하고 비슷한 파랑을 새로 만들지 않습니다.</p>
+    </section>
+
+    <section class="sheet-block">
+      <h2 class="h2">타입 스케일</h2>
+      <div class="type-row"><code>display</code><div class="display" style="font-size:clamp(2.25rem,6vw,4.5rem)">Spray Your Story</div></div>
+      <div class="type-row"><code>h1</code><div class="h1">작업을 바로 보고 문의까지</div></div>
+      <div class="type-row"><code>h2</code><div class="h2">브랜드별 작업 모음</div></div>
+      <div class="type-row"><code>h3</code><div class="h3">촬영 문의와 미팅</div></div>
+      <div class="type-row"><code>body</code><div>본문은 Noto Sans KR 400, 16px, 줄간격 1.7로 읽기 편하게 둡니다.</div></div>
+      <div class="type-row"><code>caption</code><div class="caption">보조 설명은 13px, 보조 글자색을 씁니다.</div></div>
+    </section>
+
+    <section class="sheet-block">
+      <h2 class="h2">버튼 상태</h2>
+      <div class="state-grid">
+        <div><button class="btn btn--primary" type="button">기본</button><p class="caption">기본</p></div>
+        <div><button class="btn btn--primary demo-hover" type="button">호버</button><p class="caption">호버</p></div>
+        <div><button class="btn btn--primary demo-pressed" type="button">눌림</button><p class="caption">눌림</p></div>
+        <div><button class="btn btn--primary demo-focus" type="button">포커스</button><p class="caption">포커스</p></div>
+        <div><button class="btn btn--primary" type="button" disabled>비활성</button><p class="caption">비활성</p></div>
+        <div><button class="btn btn--primary is-loading" type="button" aria-label="로딩 중">로딩</button><p class="caption">로딩</p></div>
+        <div><button class="btn btn--primary is-success" type="button">성공</button><p class="caption">성공</p></div>
+        <div><button class="btn btn--ghost" type="button">고스트</button><p class="caption">보조 버튼</p></div>
+      </div>
+    </section>
+
+    <section class="sheet-block">
+      <h2 class="h2">칩 · 탭 · 스테퍼</h2>
+      <div class="chips"><button class="chip" type="button" aria-pressed="false">기본</button><button class="chip" type="button" aria-pressed="true">선택됨</button></div>
+      <div class="tabs__scroll" style="width:auto;margin:16px 0 0;padding-inline:0"><a class="tab" href="#" aria-current="page">패션<small>36</small></a><a class="tab" href="#">뷰티<small>18</small></a><a class="tab" href="#">영상<small>준비 중</small></a></div>
+      <div style="margin-top:16px" class="stepper"><button type="button" disabled aria-label="줄이기">−</button><output>1</output><button type="button" aria-label="늘리기">+</button></div>
+    </section>
+
+    <section class="sheet-block">
+      <h2 class="h2">입력 칸 상태</h2>
+      <div class="demo-field-group">
+        <div class="field"><label class="label" for="s1">기본</label><input class="input" id="s1" placeholder="플레이스홀더는 보조만"><p class="hint">안내 문구는 흐리게</p></div>
+        <div class="field"><label class="label" for="s2">포커스</label><input class="input" id="s2" style="border-color:var(--accent);background:#fff" value="입력 중"></div>
+        <div class="field has-error"><label class="label" for="s3">오류</label><input class="input" id="s3" aria-invalid="true" value="잘못된 값"><p class="error-msg">칸 바로 아래에 오류 문구를 보여줘요.</p></div>
+        <div class="field"><label class="label" for="s4">비활성</label><input class="input" id="s4" value="수정할 수 없음" disabled></div>
+      </div>
+    </section>
+
+    <section class="sheet-block">
+      <h2 class="h2">알림 · 로딩 · 빈 상태</h2>
+      <div class="state-grid" style="align-items:flex-start">
+        <button class="btn btn--ghost" type="button" id="demo-toast">토스트 띄우기</button>
+        <span class="img-frame" style="width:200px;aspect-ratio:4/3;border-radius:8px" title="스켈레톤"></span>
+      </div>
+      <p class="caption" style="margin-top:8px">토스트 2초 → 되돌리기가 필요하면 스낵바 → 반드시 답해야 할 때만 모달. 이미지는 스켈레톤으로 자리를 잡고 블러 없이 페이드 인합니다.</p>
+      <div class="empty" style="margin-top:24px"><p class="eyebrow">Empty state</p><h3 class="h3">영상 작업은 아직 올리지 않았어요</h3><p class="lede">빈 화면에는 설명과 다음에 누를 것을 반드시 둡니다.</p><div class="empty__actions"><a class="btn btn--primary" href="contact.html">촬영 문의하기</a><a class="btn btn--ghost" href="works.html?cat=fashion">패션 작업 보기</a></div></div>
+    </section>
+
+  </div>
+</main>
+<script>
+  document.addEventListener('DOMContentLoaded', () => { document.getElementById('demo-toast').addEventListener('click', () => window.__toast && window.__toast('저장했어요')); });
+</script>
+</body>
+</html>

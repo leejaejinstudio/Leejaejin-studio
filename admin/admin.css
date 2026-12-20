@@ -1,0 +1,154 @@
+/* ==========================================================================
+   관리자 화면 디자인 (UX Woody 지침)
+   스타일: 플랫 미니멀 하나만. 포인트색은 하나(--accent)이고 선택·핵심 버튼에만 쓴다.
+   토큰: 배경 / 표면 / 글자 / 보조 글자 / 포인트 / 오류 / 성공 — 이 일곱 색만 쓴다.
+   ========================================================================== */
+:root {
+  --bg: #f3f3f1; --surface: #ffffff; --ink: #111111; --ink-sub: #555555; --line: #dcdcd7;
+  --accent: #1f4bff; --accent-ink: #ffffff; --error: #b42318; --ok: #0e7a4b;
+  --r-s: 8px; --r-m: 16px; --r-pill: 999px;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+html { font-size: 17px; }                                     /* 글자를 조금 크게: 처음 쓰는 사람도 잘 읽히도록 */
+body, button, input, textarea, select { font-family: 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
+body { background: var(--bg); color: var(--ink); }
+*:focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 2px; }
+
+/* ---------- 상단 바 (앱 바) ---------- */
+[class*="AppHeader-css"] { background: var(--surface) !important; box-shadow: 0 1px 0 var(--line) !important; border: 0 !important; }
+[class*="AppHeaderNavLink"], [class*="AppHeaderButton"] { font-size: .95rem; font-weight: 700; border-radius: var(--r-s) !important; }
+[class*="AppHeaderNavLink"][class*="buttonActive"], [class*="AppHeaderButton"][class*="buttonActive"] { color: var(--accent) !important; background: transparent !important; }
+[class*="AppHeaderSiteLink"] { font-size: 0 !important; }
+[class*="AppHeaderSiteLink"]::after { content: '사이트 보기 ↗'; font-size: .95rem; font-weight: 700; color: var(--accent); }
+
+/* ---------- 왼쪽: 고칠 곳 고르기 (사이드바) ---------- */
+[class*="SidebarContainer"] { border-radius: var(--r-m) !important; box-shadow: none !important; border: 1px solid var(--line); width: 260px !important; }
+[class*="SidebarHeading"] { font-size: 0 !important; }
+[class*="SidebarHeading"]::after { content: '고칠 곳 고르기'; font-size: 1.15rem; font-weight: 800; }
+[class*="SearchContainer"] { display: none !important; }              /* 검색칸은 처음 쓰는 사람에게 혼란만 준다 */
+[class*="SidebarNavLink"] { font-size: 1rem !important; font-weight: 700 !important; padding: 14px 20px !important; border-left-width: 4px !important; }
+[class*="SidebarNavLink"] svg, [class*="SidebarNavLink"] [class*="IconWrapper"] { display: none !important; }
+[class*="sidebarNavLinkActive"] { color: var(--accent) !important; background: #eef1ff !important; border-left-color: var(--accent) !important; }
+
+/* ---------- 가운데: 목록 ---------- */
+[class*="CollectionMain"] { max-width: 880px; }
+[class*="CollectionTopContainer"] { border-radius: var(--r-m) !important; box-shadow: none !important; border: 1px solid var(--line); }
+[class*="CollectionTopHeading"] { font-size: 1.5rem !important; font-weight: 800 !important; }
+[class*="CollectionTopDescription"] { font-size: 1rem !important; color: var(--ink-sub) !important; }
+[class*="ViewControlsSection"], [class*="CollectionControlsContainer"] { display: none !important; }   /* 목록/바둑판 전환은 필요 없다 */
+[class*="ListCard-card"] { border-radius: var(--r-m) !important; box-shadow: none !important; border: 1px solid var(--line); transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out); }
+[class*="ListCard-card"]:hover { border-color: var(--accent); transform: translateY(-1px); }
+[class*="ListCardLink"] { padding: 22px 24px !important; }
+[class*="ListCardTitle"] { font-size: 1.15rem !important; font-weight: 700 !important; }
+
+/* ---------- 편집 화면 ---------- */
+[class*="ToolbarContainer"] { background: var(--surface) !important; border-bottom: 1px solid var(--line) !important; box-shadow: none !important; }
+[class*="BackCollection"] { font-weight: 700; }
+[class*="BackStatus"] { font-weight: 700; border-radius: var(--r-pill) !important; }
+[class*="ControlContainer"] { margin-bottom: 28px !important; }
+[class*="FieldLabel-fieldLabel"] { font-size: 1rem !important; font-weight: 800 !important; color: var(--ink) !important; background: transparent !important; padding-left: 0 !important; }
+[class*="ControlHint"] { font-size: .9rem !important; color: var(--ink-sub) !important; line-height: 1.6; }
+input[type="text"], input[type="number"], textarea, [class*="TextControl"], [class*="control"] { font-size: 1rem !important; border-radius: var(--r-s) !important; border-color: var(--line) !important; }
+textarea { min-height: 7em; line-height: 1.7; }
+input:focus, textarea:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px rgba(31, 75, 255, .2) !important; }
+[class*="ControlTopbar"] + div [class*="ErrorMessage"], [class*="ControlError"] { color: var(--error) !important; font-weight: 700; }
+
+/* 리스트 (브랜드·단계 목록) */
+[class*="ListItem-listControlItem"] { border-radius: var(--r-m) !important; border: 1px solid var(--line) !important; margin-bottom: 10px !important; box-shadow: none !important; overflow: hidden; }
+[class*="StyledListItemTopBar"] { background: var(--surface) !important; padding: 6px 4px !important; min-height: 56px; }
+[class*="StyledListItemTopBar"] [class*="NestedObjectLabel"] { font-size: 1.05rem; font-weight: 700; }
+[class*="AddButton-button"] { background: var(--accent) !important; color: var(--accent-ink) !important; border-radius: var(--r-pill) !important; padding: 12px 22px !important; font-size: 1rem !important; font-weight: 800 !important; height: auto !important; line-height: 1.2 !important; }
+[class*="AddButton-button"]:hover { filter: brightness(.92); }
+
+/* 사진 칸 */
+[class*="ImageWrapper"] { border-radius: var(--r-s) !important; overflow: hidden; }
+[class*="FileWidgetButton-button"] { font-size: .95rem !important; font-weight: 700 !important; border-radius: var(--r-pill) !important; padding: 10px 18px !important; height: auto !important; line-height: 1.2 !important; background: #eef1ff !important; color: var(--accent) !important; }
+[class*="FileWidgetButtonRemove"] { background: #fdecea !important; color: var(--error) !important; }
+[class*="SortableMultiImageWrapper"] { gap: 10px; }
+[class*="SortableMultiImageWrapper"] img, [class*="SortableImageButtonsWrapper"] { border-radius: var(--r-s); }
+
+/* ---------- 게시 버튼 (가장 중요한 행동: 가장 눈에 띄게) ---------- */
+[class*="PublishedButton"], [class*="ToolbarDropdown"] > button, [class*="ToolbarSubSectionFirst-ToolbarSubSectionLast"] button { border-radius: var(--r-pill) !important; font-weight: 800 !important; font-size: 1rem !important; }
+[class*="ToolbarButton-button"][class*="default"] { background: var(--accent) !important; color: var(--accent-ink) !important; padding: 0 22px !important; }
+[class*="ToolbarButton-button"][class*="PublishedButton"] { background: #e8f5ee !important; color: var(--ok) !important; }
+[class*="PreviewButtonContainer"] { font-weight: 700; }
+
+/* ---------- 로그인 화면 ---------- */
+#login-note { text-align: center; max-width: 420px; margin: 0 auto 24px; }
+#login-note h1 { font-size: 1.6rem; font-weight: 800; margin: 0 0 8px; line-height: 1.3; }
+#login-note p { margin: 4px 0; color: var(--ink-sub); }
+#login-note .ln-sub { margin-top: 14px; color: var(--ink); }
+
+/* ---------- 도움말: FAB + 오른쪽 시트 ---------- */
+#hs-fab { position: fixed; right: 20px; bottom: 20px; z-index: 2000; display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer;
+  background: var(--ink); color: #fff; font-size: 1rem; font-weight: 800; padding: 14px 22px; border-radius: var(--r-pill); box-shadow: 0 6px 20px rgba(0, 0, 0, .22); transition: transform 160ms var(--ease-out); }
+#hs-fab span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--ink); font-size: .85rem; }
+#hs-fab:hover { transform: translateY(-2px); } #hs-fab:active { transform: scale(.97); }
+.hs-backdrop { position: fixed; inset: 0; z-index: 2100; background: rgba(17, 17, 17, .45); animation: hs-fade 200ms var(--ease-out); }
+.hs { position: fixed; top: 0; right: 0; bottom: 0; z-index: 2200; width: min(440px, 100%); background: var(--surface); padding: 28px 28px 40px; overflow-y: auto; animation: hs-in 320ms var(--ease-out); }
+.hs header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.hs h2 { font-size: 1.5rem; margin: 0; font-weight: 800; } .hs h3 { font-size: 1.05rem; margin: 28px 0 10px; font-weight: 800; }
+.hs-x { border: 0; background: var(--bg); width: 44px; height: 44px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; }
+.hs-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.hs-steps li { display: flex; gap: 14px; padding: 16px; background: var(--bg); border-radius: var(--r-m); }
+.hs-steps b { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; }
+.hs-steps strong { display: block; margin-bottom: 4px; } .hs-steps p { margin: 0; color: var(--ink-sub); font-size: .95rem; line-height: 1.6; }
+.hs dl { margin: 0; } .hs dt { font-weight: 700; margin-top: 12px; } .hs dd { margin: 2px 0 0; color: var(--ink-sub); font-size: .95rem; line-height: 1.6; }
+.hs-tip { background: #eef1ff; padding: 14px 16px; border-radius: var(--r-s); font-size: .95rem; line-height: 1.6; margin: 0; }
+.hs-ok { width: 100%; margin-top: 28px; border: 0; cursor: pointer; background: var(--accent); color: #fff; font-size: 1.05rem; font-weight: 800; padding: 16px; border-radius: var(--r-pill); }
+body.hs-open { overflow: hidden; }
+@keyframes hs-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes hs-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 800px) {
+  html { font-size: 16px; }
+  [class*="SidebarContainer"] { width: 100% !important; }
+  #hs-fab { bottom: 84px; }
+}
+
+
+/* 목록 칸 모양 다듬기: 이름을 크고 굵게, 배경은 흰색 */
+[class*="ListItem-listControlItem"] { display: flex; flex-direction: column; }
+[class*="StyledListItemTopBar"] { order: 1; min-height: 0 !important; padding: 2px 4px !important; cursor: pointer; }
+[class*="NestedObjectLabel"] { order: 2; background: var(--surface) !important; color: var(--ink) !important; font-size: 1.1rem !important; font-weight: 700 !important; padding: 4px 20px 16px 20px !important; border: 0 !important; cursor: pointer; }
+[class*="DragIconContainer"] { opacity: .5; }
+
+/* ---------- 사진 여러 장 칸 ---------- */
+.ph-drop { border: 2px dashed var(--line); border-radius: var(--r-m); padding: 16px; background: var(--surface); transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out); }
+.ph-drop.is-over { border-color: var(--accent); background: #eef1ff; }
+.ph-empty { margin: 0 0 12px; padding: 20px; text-align: center; color: var(--ink-sub); background: var(--bg); border-radius: var(--r-s); }
+.ph-grid { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.ph-grid:empty { display: none; }
+.ph-item { position: relative; aspect-ratio: 4/5; border-radius: var(--r-s); overflow: hidden; background: var(--bg); cursor: grab; }
+.ph-item.is-drag { opacity: .4; }
+.ph-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph-no { position: absolute; left: 6px; top: 6px; min-width: 24px; height: 24px; padding: 0 6px; display: grid; place-items: center; border-radius: var(--r-pill); background: rgba(17, 17, 17, .72); color: #fff; font-size: .8rem; font-weight: 800; }
+.ph-tools { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 4px; padding: 6px; background: linear-gradient(transparent, rgba(0, 0, 0, .6)); opacity: 0; transition: opacity 160ms var(--ease-out); }
+.ph-item:hover .ph-tools, .ph-item:focus-within .ph-tools { opacity: 1; }
+@media (hover: none) { .ph-tools { opacity: 1; } }
+.ph-tools button { flex: 1; min-height: 32px; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: .85rem; cursor: pointer; }
+.ph-tools button:disabled { opacity: .35; cursor: default; }
+.ph-tools .ph-del { color: var(--error); font-weight: 800; }
+.ph-skel { background: linear-gradient(90deg, #ececE8 25%, #f6f6f3 50%, #ececE8 75%); background-size: 200% 100%; animation: ph-shim 1.2s linear infinite; cursor: default; }
+@keyframes ph-shim { to { background-position: -200% 0; } }
+.ph-progress { margin: 0 0 12px; font-weight: 700; color: var(--accent); }
+.ph-add { display: inline-block; border: 0; cursor: pointer; background: var(--accent); color: var(--accent-ink); font-size: 1rem; font-weight: 800; padding: 12px 22px; border-radius: var(--r-pill); }
+.ph-add:disabled { opacity: .5; cursor: default; }
+.ph-hint { display: block; margin-top: 10px; font-size: .9rem; color: var(--ink-sub); }
+.ph-err { margin: 12px 0 0; color: var(--error); font-weight: 700; }
+
+/* 게시 버튼: 가장 중요한 행동이라 포인트색으로, 크게 */
+[class*="StyledDropdownButton"] { background: var(--accent) !important; color: var(--accent-ink) !important; border-radius: var(--r-pill) !important; font-size: 1.05rem !important; font-weight: 800 !important; padding-left: 26px !important; height: 44px !important; line-height: 44px !important; }
+[class*="DropdownList-dropdownList"] { border-radius: var(--r-m) !important; box-shadow: 0 8px 28px rgba(0,0,0,.18) !important; overflow: hidden; }
+[class*="StyledMenuItem"] { font-size: 1rem !important; font-weight: 700 !important; padding: 14px 20px !important; }
+
+/* 사진 고르는 창(미디어 라이브러리) */
+[class*="LibraryTop"] button, [class*="ActionsContainer"] button, [class*="LibraryTop"] [class*="button"] { border-radius: var(--r-pill) !important; font-weight: 700 !important; }
+[class*="Actions"] [class*="buttonActive"], [class*="MediaLibrary"] [class*="insert"], [class*="InsertButton"] { background: var(--accent) !important; color: var(--accent-ink) !important; }
+[class*="InsertButton"] { background: var(--accent) !important; color: var(--accent-ink) !important; }
+[class*="InsertButton"][class*="disabled"] { opacity: .4; }
+
+/* 로그인 버튼 */
+[class*="LoginButton"] { background: var(--ink) !important; color: #fff !important; border-radius: var(--r-pill) !important; padding: 0 28px !important; height: 52px !important; font-size: 1.05rem !important; font-weight: 800 !important; }

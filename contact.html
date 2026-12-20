@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>문의 | 이재진 스튜디오</title>
+<meta name="description" content="이재진 스튜디오 촬영 문의 (샘플 내용)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="js/app.js" defer></script>
+</head>
+<body data-page="contact">
+<noscript><p style="padding:24px">이 사이트는 JavaScript가 켜져 있어야 문의 폼이 보입니다. 메일로 문의해 주세요.</p></noscript>
+<main id="main" tabindex="-1">
+  <header class="page-head wrap">
+    <p class="eyebrow">Contact</p>
+    <h1 class="h1" style="margin-top:16px" data-t="contact.title"></h1>
+    <hr class="rule">
+    <p class="lede" data-t="contact.lede"></p>
+  </header>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap split split--contact">
+      <aside>
+        <dl class="info-list" id="info-list"></dl>
+        <p class="caption" style="margin-top:32px" data-t="contact.caption"></p>
+      </aside>
+
+      <div class="form-card">
+        <form id="inquiry" novalidate>
+          <div class="field" data-field="name">
+            <label class="label" for="name">이름<span class="req" aria-hidden="true"> *</span></label>
+            <input class="input" id="name" name="name" autocomplete="name" aria-describedby="name-err" required>
+            <p class="error-msg" id="name-err" role="alert"></p>
+          </div>
+          <div class="field" data-field="phone">
+            <label class="label" for="phone">연락처<span class="req" aria-hidden="true"> *</span></label>
+            <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" aria-describedby="phone-err" required>
+            <p class="error-msg" id="phone-err" role="alert"></p>
+          </div>
+          <div class="field" data-field="email">
+            <label class="label" for="email">이메일<span class="req" aria-hidden="true"> *</span></label>
+            <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-describedby="email-err" required>
+            <p class="error-msg" id="email-err" role="alert"></p>
+          </div>
+          <div class="field" data-field="items" role="group" aria-labelledby="items-label">
+            <span class="label" id="items-label">촬영 품목<span class="req" aria-hidden="true"> *</span><span class="opt">여러 개 고를 수 있어요</span></span>
+            <div class="chips" id="items">
+              <button class="chip" type="button" aria-pressed="false">패션</button>
+              <button class="chip" type="button" aria-pressed="false">뷰티</button>
+              <button class="chip" type="button" aria-pressed="false">광고</button>
+              <button class="chip" type="button" aria-pressed="false">주얼리</button>
+              <button class="chip" type="button" aria-pressed="false">기타</button>
+            </div>
+            <p class="error-msg" id="items-err" role="alert"></p>
+          </div>
+          <div class="field" data-field="date">
+            <label class="label" for="date">희망 촬영 일정<span class="opt">선택</span></label>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+              <input class="input" id="date" name="date" type="date" style="width:auto;min-width:200px">
+              <button class="chip" type="button" id="flex" aria-pressed="false">일정 협의 가능</button>
+            </div>
+          </div>
+          <div class="field" data-field="cuts">
+            <span class="label" id="cuts-label">예상 컷 수<span class="opt">대략이면 충분해요</span></span>
+            <div class="stepper" role="group" aria-labelledby="cuts-label">
+              <button type="button" id="cuts-dec" aria-label="컷 수 줄이기">−</button>
+              <output id="cuts-out" aria-live="polite">10</output>
+              <button type="button" id="cuts-inc" aria-label="컷 수 늘리기">+</button>
+            </div>
+          </div>
+          <div class="field" data-field="message">
+            <label class="label" for="message">문의 내용<span class="req" aria-hidden="true"> *</span></label>
+            <textarea class="textarea" id="message" name="message" maxlength="500" placeholder="촬영 목적, 쓰이는 곳, 참고하고 싶은 분위기를 알려 주세요." aria-describedby="message-err msg-count" required></textarea>
+            <div class="counter" id="msg-count">0 / 500</div>
+            <p class="error-msg" id="message-err" role="alert"></p>
+          </div>
+          <div class="field" data-field="consent">
+            <label class="check"><input type="checkbox" id="consent" name="consent"><span>개인정보 수집과 이용에 동의합니다. 문의 답변을 위해서만 사용합니다. <span class="badge-sample">샘플 문구</span></span></label>
+            <p class="error-msg" id="consent-err" role="alert"></p>
+          </div>
+          <div class="form-card__foot">
+            <button class="btn btn--primary" type="submit" id="submit" style="width:100%;min-height:56px">문의 내용 정리하기</button>
+            <p class="hint">서버로 바로 전송하지 않고, 정리된 내용을 메일 앱으로 넘기거나 복사할 수 있게 해 드려요. (샘플 단계: 서버 연결 전)</p>
+          </div>
+        </form>
+
+        <!-- 성공 상태 -->
+        <div class="success" id="success">
+          <div class="success__mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h2 class="h2" id="success-title" tabindex="-1">문의 내용을 정리했어요</h2>
+          <p class="lede">아래 내용을 메일 앱으로 보내거나 복사해서 전달해 주세요. 아직 어디에도 전송되지 않았습니다.</p>
+          <div class="summary" id="summary"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a class="btn btn--primary" id="mailto" href="mailto:studio@example.com">메일 앱으로 보내기</a>
+            <button class="btn btn--ghost" type="button" id="copy">내용 복사하기</button>
+            <button class="btn btn--ghost" type="button" id="again" style="border-color:var(--line);color:var(--ink-sub)">다시 작성</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

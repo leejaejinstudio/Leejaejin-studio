@@ -1,0 +1,17 @@
+/* 오른쪽 미리보기 화면 전용 */
+body { background: #fff; font-family: 'Noto Sans KR', system-ui, sans-serif; }
+.pv { padding: 24px 20px 48px; max-width: 760px; margin: 0 auto; }
+.pv-eyebrow { font: 800 .8rem/1 Montserrat, sans-serif; letter-spacing: .14em; color: #1f4bff; margin: 0 0 8px; }
+.pv-title { font-size: 2rem; margin: 0 0 8px; }
+.pv-text { color: #555; margin: 0 0 28px; }
+.pv-project { margin: 0 0 40px; }
+.pv-pname { font-size: 1.25rem; margin: 0 0 12px; display: flex; align-items: baseline; gap: 6px; }
+.pv-pname small { color: #555; font-weight: 400; font-size: .85rem; }
+.pv-count { margin-left: auto; font-size: .8rem; font-weight: 700; color: #555; }
+.pv-masonry { columns: auto; column-width: 150px; column-gap: 8px; }
+.pv-masonry.cols-2 { columns: 2; } .pv-masonry.cols-3 { columns: 3; } .pv-masonry.cols-4 { columns: 4; }
+.pv-masonry img { width: 100%; display: block; margin: 0 0 8px; break-inside: avoid; background: #f3f3f1; }
+.pv-empty { color: #555; background: #f3f3f1; padding: 16px; border-radius: 8px; }
+.pv-note { margin-bottom: 28px; } .pv-note img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 12px; }
+.pv-note time { display: block; margin: 10px 0 4px; font-size: .8rem; color: #555; } .pv-note h3 { margin: 0 0 4px; } .pv-note p { margin: 0; color: #555; }
+.pv-ph { aspect-ratio: 16/10; background: #f3f3f1; border-radius: 12px; display: grid; place-items: center; color: #555; }

@@ -1,0 +1,15 @@
+{
+  "brand": {
+    "name": "이재진 스튜디오",
+    "en": "LEE JAEJIN STUDIO",
+    "tel": "02-0000-0000",
+    "email": "studio@example.com",
+    "address": "서울특별시 ○○구 ○○로 00, 0층",
+    "hours": "평일 10:00 – 19:00",
+    "insta": "@leejaejinstudio"
+  },
+  "footer": {
+    "cta": "촬영이 필요하신가요? 편하게 말씀해 주세요.",
+    "copy": ""
+  }
+}

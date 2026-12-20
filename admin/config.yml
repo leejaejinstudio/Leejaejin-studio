@@ -1,0 +1,248 @@
+# ============================================================
+#  이재진 스튜디오 관리자 설정 (Decap CMS)
+#  ★ 처음 한 번만: 아래 'repo' 와 'base_url' 두 줄을 README 순서대로 바꿉니다.
+# ============================================================
+backend:
+  name: github
+  repo: YOUR-GITHUB-ID/YOUR-REPO            # 예) leejaejin/studio-site  (GitHub 아이디/저장소 이름)
+  branch: main
+  base_url: https://YOUR-OAUTH-PROXY.example.com   # GitHub 로그인 중계 주소 (README 3단계)
+  commit_messages:
+    create: '새 항목 추가: {{collection}} / {{slug}}'
+    update: '내용 수정: {{collection}} / {{slug}}'
+    delete: '항목 삭제: {{collection}} / {{slug}}'
+    uploadMedia: '사진 올리기: {{path}}'
+    deleteMedia: '사진 지우기: {{path}}'
+
+local_backend: true        # 내 컴퓨터에서 연습할 때만 쓰임 (인터넷에서는 무시됨)
+locale: ko
+publish_mode: simple
+show_preview_links: false
+logo_url: ''
+media_folder: assets/uploads
+public_folder: /assets/uploads
+site_url: /
+display_url: /
+
+collections:
+
+  # ---------------------------------------------------------- 1. 작업 사진
+  - name: works
+    label: '📷 작업 사진'
+    label_singular: '작업 분류'
+    description: '패션·뷰티·광고·주얼리 사진을 올리고 바꿉니다.'
+    editor: { preview: true }
+    files:
+      - &works_file
+        name: fashion
+        label: '패션'
+        file: content/works/fashion.json
+        description: '이 분류에 보이는 브랜드(프로젝트)와 사진을 관리합니다. 새 브랜드는 아래 「+ 브랜드 추가」를 누르세요.'
+        fields: &works_fields
+          - { label: '분류 이름 (영문)', name: en, widget: string, hint: '메뉴와 홈 화면 큰 글씨에 나옵니다. 예) FASHION' }
+          - { label: '분류 이름 (한글)', name: ko, widget: string, hint: '예) 패션' }
+          - { label: '홈 화면에 보일 대표 사진', name: cover, widget: image, choose_url: false, allow_multiple: false, hint: '홈 화면의 이 분류 칸에 크게 나옵니다. 사진 1장만 고르세요.' }
+          - { label: '분류 소개 글', name: intro, widget: text, hint: '작업 페이지 맨 위에 나오는 두세 줄 소개입니다.' }
+          - label: '브랜드 (프로젝트) 목록'
+            name: projects
+            widget: list
+            collapsed: true
+            summary: '{{fields.name}}'
+            add_to_top: true
+            label_singular: '브랜드'
+            hint: '「+ 브랜드 추가」로 새 브랜드를 만들고, 칸을 잡고 끌어서 순서를 바꿀 수 있어요.'
+            fields:
+              - { label: '브랜드 이름', name: name, widget: string, hint: '예) COWELL' }
+              - { label: '한 줄 설명', name: desc, widget: string, required: false, hint: '이름 옆에 작게 나옵니다. 예) 2026 S/S 캠페인' }
+              - label: '사진을 몇 줄로 보여줄까요?'
+                name: columns
+                widget: select
+                default: auto
+                hint: '「자동」이면 화면 크기에 맞춰 알아서 나눠요. 숫자를 고르면 PC 화면에서 그 줄 수로 고정됩니다. (모바일은 최대 2줄)'
+                options:
+                  - { label: '자동 (추천)', value: auto }
+                  - { label: '2줄', value: '2' }
+                  - { label: '3줄', value: '3' }
+                  - { label: '4줄', value: '4' }
+              - { label: '사진', name: photos, widget: photos, required: false, hint: '이 브랜드에 보일 사진들이에요. 올린 순서대로 나옵니다.' }
+      - { name: beauty, label: '뷰티', file: content/works/beauty.json, description: '이 분류에 보이는 브랜드(프로젝트)와 사진을 관리합니다.', fields: *works_fields }
+      - { name: commercial, label: '광고', file: content/works/commercial.json, description: '이 분류에 보이는 브랜드(프로젝트)와 사진을 관리합니다.', fields: *works_fields }
+      - { name: jewellery, label: '주얼리', file: content/works/jewellery.json, description: '이 분류에 보이는 브랜드(프로젝트)와 사진을 관리합니다.', fields: *works_fields }
+
+  # ---------------------------------------------------------- 2. 촬영 이야기
+  - name: notes
+    label: '📝 촬영 이야기'
+    description: '홈 화면 아래쪽에 나오는 글입니다. 새 글은 날짜가 최신일수록 앞에 나옵니다.'
+    editor: { preview: true }
+    files:
+      - name: notes
+        label: '글 목록'
+        file: content/notes.json
+        fields:
+          - label: '글'
+            name: notes
+            widget: list
+            collapsed: true
+            summary: '{{fields.date}} · {{fields.title}}'
+            add_to_top: true
+            label_singular: '글'
+            fields:
+              - { label: '날짜', name: date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', picker_utc: false, hint: '달력에서 고르세요. 이 날짜 순서대로 정렬됩니다.' }
+              - { label: '제목', name: title, widget: string }
+              - { label: '한 줄 요약', name: excerpt, widget: text, hint: '홈 화면 카드에 나오는 짧은 소개입니다.' }
+              - { label: '대표 사진', name: cover, widget: image, choose_url: false, allow_multiple: false }
+              - { label: '본문', name: body, widget: text, hint: '문단을 나누려면 Enter 키를 두 번 누르세요 (한 줄 비우기).' }
+              - { label: '본문 아래 추가 사진', name: gallery, widget: photos, required: false }
+
+  # ---------------------------------------------------------- 3. 홈 화면
+  - name: home
+    label: '🏠 홈 화면'
+    description: '사이트에 처음 들어왔을 때 보이는 화면의 글과 사진입니다.'
+    editor: { preview: false }
+    files:
+      - name: home
+        label: '홈 화면 글·사진'
+        file: content/home.json
+        fields:
+          - label: '맨 위 큰 화면'
+            name: hero
+            widget: object
+            collapsed: false
+            fields:
+              - { label: '작은 글씨 (제목 위)', name: eyebrow, widget: string, required: false }
+              - { label: '큰 제목', name: title, widget: string }
+              - { label: '설명 글', name: text, widget: text, required: false }
+              - { label: '왼쪽 버튼 글자', name: button_works, widget: string, default: '작업 보러 가기' }
+              - { label: '오른쪽 버튼 글자', name: button_contact, widget: string, default: '촬영 문의' }
+              - label: '넘어가는 큰 사진'
+                name: slides
+                widget: list
+                summary: '{{fields.alt}}'
+                label_singular: '사진'
+                hint: '가로로 긴 사진이 잘 어울려요. 2~5장을 권장합니다.'
+                fields:
+                  - { label: '사진', name: image, widget: image, choose_url: false, allow_multiple: false }
+                  - { label: '사진 설명 (보이지 않는 안내 글)', name: alt, widget: string, required: false, hint: '시각장애인용 음성 안내에 쓰입니다. 예) 2026 봄 룩북 촬영' }
+          - label: '작업 소개 영역'
+            name: works
+            widget: object
+            collapsed: true
+            fields:
+              - { label: '제목', name: heading, widget: string }
+              - { label: '설명 글', name: lede, widget: text, required: false }
+          - label: '진행 순서 영역 (문의부터 납품까지)'
+            name: process
+            widget: object
+            collapsed: true
+            fields:
+              - { label: '제목', name: heading, widget: string }
+              - label: '단계'
+                name: steps
+                widget: list
+                summary: '{{fields.title}}'
+                label_singular: '단계'
+                hint: '번호(01, 02…)는 순서대로 자동으로 붙어요.'
+                fields:
+                  - { label: '단계 이름', name: title, widget: string }
+                  - { label: '설명', name: text, widget: text, required: false }
+          - label: '숫자로 보는 작업'
+            name: numbers
+            widget: object
+            collapsed: true
+            fields:
+              - { label: '제목', name: heading, widget: string }
+              - { label: '설명 글', name: lede, widget: text, required: false }
+              - label: '숫자 칸'
+                name: items
+                widget: list
+                summary: '{{fields.label}}'
+                label_singular: '숫자'
+                fields:
+                  - { label: '숫자', name: value, widget: number, value_type: int, min: 0, hint: '숫자만 적으세요. 쉼표는 자동으로 붙어요. 예) 3600' }
+                  - { label: '숫자 뒤에 붙는 글자', name: suffix, widget: string, required: false, hint: '예) +  또는  년  (없으면 비워 두세요)' }
+                  - { label: '이름', name: label, widget: string, hint: '예) 촬영 프로젝트' }
+          - label: '촬영 이야기 영역'
+            name: notes
+            widget: object
+            collapsed: true
+            fields:
+              - { label: '제목', name: heading, widget: string }
+
+  # ---------------------------------------------------------- 4. 소개 페이지
+  - name: about
+    label: '👤 소개 페이지'
+    description: 'ABOUT 메뉴를 눌렀을 때 나오는 페이지입니다.'
+    editor: { preview: false }
+    files:
+      - name: about
+        label: '소개 글·사진'
+        file: content/about.json
+        fields:
+          - label: '소개 페이지'
+            name: about
+            widget: object
+            collapsed: false
+            fields:
+              - { label: '페이지 제목', name: title, widget: string }
+              - { label: '제목 아래 설명', name: lede, widget: text, required: false }
+              - { label: '본문 제목', name: heading, widget: string }
+              - { label: '본문', name: body, widget: text, hint: '문단을 나누려면 Enter 키를 두 번 누르세요 (한 줄 비우기).' }
+              - { label: '본문 옆 사진', name: image, widget: image, choose_url: false, allow_multiple: false }
+              - { label: '「일하는 방식」 제목', name: values_heading, widget: string }
+              - label: '일하는 방식'
+                name: values
+                widget: list
+                summary: '{{fields.title}}'
+                label_singular: '항목'
+                fields:
+                  - { label: '이름', name: title, widget: string }
+                  - { label: '설명', name: text, widget: text, required: false }
+
+  # ---------------------------------------------------------- 5. 연락처·스튜디오 정보
+  - name: info
+    label: '☎️ 연락처·스튜디오 정보'
+    description: '전화번호, 주소처럼 사이트 여러 곳(메뉴, 아래쪽 정보, 문의 페이지)에 함께 나오는 정보입니다. 한 번만 고치면 모두 바뀌어요.'
+    editor: { preview: false }
+    files:
+      - name: site
+        label: '스튜디오 정보'
+        file: content/site.json
+        fields:
+          - label: '스튜디오'
+            name: brand
+            widget: object
+            collapsed: false
+            fields:
+              - { label: '스튜디오 이름 (한글)', name: name, widget: string }
+              - { label: '스튜디오 이름 (영문)', name: en, widget: string }
+              - { label: '전화번호', name: tel, widget: string, hint: '예) 02-1234-5678  (눌러서 전화 걸기가 자동으로 연결돼요)' }
+              - { label: '이메일', name: email, widget: string }
+              - { label: '주소', name: address, widget: string }
+              - { label: '운영 시간', name: hours, widget: string, hint: '예) 평일 10:00 – 19:00' }
+              - { label: '인스타그램', name: insta, widget: string, required: false, hint: '예) @leejaejinstudio' }
+          - label: '사이트 맨 아래'
+            name: footer
+            widget: object
+            collapsed: true
+            fields:
+              - { label: '문의 유도 문장', name: cta, widget: string }
+              - { label: '맨 아래 작은 글', name: copy, widget: string, required: false }
+
+  # ---------------------------------------------------------- 6. 문의 페이지
+  - name: contactpage
+    label: '✉️ 문의 페이지 글'
+    description: '「촬영 문의」 페이지 위쪽 글입니다.'
+    editor: { preview: false }
+    files:
+      - name: contact
+        label: '문의 페이지'
+        file: content/contact.json
+        fields:
+          - label: '문의 페이지'
+            name: contact
+            widget: object
+            collapsed: false
+            fields:
+              - { label: '페이지 제목', name: title, widget: string }
+              - { label: '제목 아래 설명', name: lede, widget: text, required: false }
+              - { label: '연락처 아래 안내 글', name: caption, widget: text, required: false }

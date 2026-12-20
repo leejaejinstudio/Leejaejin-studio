@@ -1,0 +1,85 @@
+{
+  "hero": {
+    "eyebrow": "Lee Jaejin Studio",
+    "title": "브랜드의 이야기를 담습니다",
+    "text": "샘플 소개 문구입니다. 스튜디오가 어떤 작업을 하는지 한두 줄로 적습니다.",
+    "button_works": "작업 보러 가기",
+    "button_contact": "촬영 문의",
+    "slides": [
+      {
+        "image": "assets/uploads/fashion-2-3.jpg",
+        "alt": "대표 작업 1"
+      },
+      {
+        "image": "assets/uploads/beauty-3-2.jpg",
+        "alt": "대표 작업 2"
+      },
+      {
+        "image": "assets/uploads/commercial-2-2.jpg",
+        "alt": "대표 작업 3"
+      }
+    ]
+  },
+  "works": {
+    "heading": "보고 싶은 작업부터 열어보세요",
+    "lede": "카테고리를 누르면 브랜드별 작업이 이어집니다. 홈에서 두 번 안에 어느 사진이든 크게 볼 수 있습니다."
+  },
+  "process": {
+    "heading": "문의부터 납품까지 여섯 단계",
+    "steps": [
+      {
+        "title": "촬영 문의와 미팅",
+        "text": "원하는 분위기와 범위를 함께 정리합니다."
+      },
+      {
+        "title": "예산과 일정 확정",
+        "text": "촬영 규모에 맞는 견적과 일정을 안내합니다."
+      },
+      {
+        "title": "기획안 제작",
+        "text": "구도와 소품, 컷 구성을 미리 정리합니다."
+      },
+      {
+        "title": "촬영 준비",
+        "text": "공간과 조명, 소품을 세팅하고 점검합니다."
+      },
+      {
+        "title": "촬영 진행",
+        "text": "현장에서 방향을 맞추며 촬영합니다."
+      },
+      {
+        "title": "보정과 납품",
+        "text": "색과 디테일을 다듬어 최종 파일을 전달합니다."
+      }
+    ]
+  },
+  "numbers": {
+    "heading": "숫자로 보는 작업",
+    "lede": "",
+    "items": [
+      {
+        "value": 120,
+        "suffix": "+",
+        "label": "촬영 프로젝트"
+      },
+      {
+        "value": 48,
+        "suffix": "",
+        "label": "함께한 브랜드"
+      },
+      {
+        "value": 3600,
+        "suffix": "+",
+        "label": "납품한 컷"
+      },
+      {
+        "value": 8,
+        "suffix": "년",
+        "label": "운영 기간"
+      }
+    ]
+  },
+  "notes": {
+    "heading": "촬영 현장 이야기"
+  }
+}

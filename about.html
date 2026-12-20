@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About | 이재진 스튜디오</title>
+<meta name="description" content="이재진 스튜디오 소개 (샘플 내용)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="js/app.js" defer></script>
+</head>
+<body data-page="about">
+<noscript><p style="padding:24px">이 사이트는 JavaScript가 켜져 있어야 메뉴가 보입니다.</p></noscript>
+<main id="main" tabindex="-1">
+
+  <header class="page-head wrap">
+    <p class="eyebrow">About</p>
+    <h1 class="h1" style="margin-top:16px" data-t="about.title"></h1>
+    <hr class="rule">
+    <p class="lede" data-t="about.lede"></p>
+  </header>
+
+  <!-- 스플릿: 글 + 사진 (제목 아래가 비어 보이지 않도록 첫 화면 요소는 바로 보인다) -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap split">
+      <div class="reveal">
+        <h2 class="h2" data-t="about.heading"></h2>
+        <hr class="rule">
+        <div class="prose" data-paras="about.body"></div>
+        <p style="margin-top:32px"><a class="link-arrow" href="works.html">작업 보러 가기</a></p>
+      </div>
+      <div class="reveal" style="--i:1"><span class="img-frame about-img" style="aspect-ratio:4/3;display:block"><img data-img="about.image" alt="" loading="lazy"></span></div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="wrap">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">Values</p>
+        <h2 class="h2" style="margin-top:16px" data-t="about.values_heading"></h2>
+        <hr class="rule">
+      </div>
+      <ul class="values" id="values-list"></ul>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
