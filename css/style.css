@@ -476,7 +476,7 @@ a[href="#works"]:hover svg { transform: translateY(4px); }
 
 /* 8) 페이지 전환 커튼 · 스크롤 진행 바 · 커서 라벨 */
 .curtain { position: fixed; inset: 0; z-index: 900; background: var(--ink); color: #fff; display: grid; place-items: center; transform: translateY(100%); visibility: hidden; pointer-events: none; }
-.curtain__mark { font: 800 clamp(3rem, 12vw, 8rem)/1 var(--font-display); letter-spacing: -.06em; }
+.curtain__mark { font: 800 clamp(3rem, 12vw, 8rem)/1 Arial, 'Helvetica Neue', sans-serif; letter-spacing: -.06em; }
 .scroll-line { position: fixed; z-index: 120; top: 0; left: 0; height: 3px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
 .cursor { position: fixed; z-index: 800; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
 .cursor span { position: absolute; left: -44px; top: -44px; width: 88px; height: 88px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font: 800 .75rem/1 var(--font-display); letter-spacing: .14em; transform: scale(0); transition: transform 380ms var(--ease-out); }
@@ -568,4 +568,4 @@ body { overscroll-behavior-y: none; }
 #works .section-head { width: min(1280px, 100% - 32px); margin-inline: auto; margin-bottom: var(--s6); }
 
 /* 페이지가 열리는 순간부터 로고 화면으로 덮어 두었다가 JS 커튼이 이어받는다 (넘어갈 때 흰 화면이 깜빡이지 않게) */
-html.js.curtain-in::before { content: "LJ"; position: fixed; inset: 0; z-index: 899; background: var(--ink); color: #fff; display: grid; place-items: center; font: 800 clamp(3rem, 12vw, 8rem)/1 var(--font-display); letter-spacing: -.06em; }
+html.js.curtain-in::before { content: "LJ"; position: fixed; inset: 0; z-index: 899; background: var(--ink); color: #fff; display: grid; place-items: center; font: 800 clamp(3rem, 12vw, 8rem)/1 Arial, 'Helvetica Neue', sans-serif; letter-spacing: -.06em; }
