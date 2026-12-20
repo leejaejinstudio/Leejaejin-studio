@@ -566,3 +566,6 @@ body { overscroll-behavior-y: none; }
 #works { padding-bottom: 0; }
 #works .wrap { width: 100%; max-width: none; }
 #works .section-head { width: min(1280px, 100% - 32px); margin-inline: auto; margin-bottom: var(--s6); }
+
+/* 페이지가 열리는 순간부터 로고 화면으로 덮어 두었다가 JS 커튼이 이어받는다 (넘어갈 때 흰 화면이 깜빡이지 않게) */
+html.js.curtain-in::before { content: "LJ"; position: fixed; inset: 0; z-index: 899; background: var(--ink); color: #fff; display: grid; place-items: center; font: 800 clamp(3rem, 12vw, 8rem)/1 var(--font-display); letter-spacing: -.06em; }
