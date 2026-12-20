@@ -4,9 +4,9 @@
 # ============================================================
 backend:
   name: github
-  repo: YOUR-GITHUB-ID/YOUR-REPO            # 예) leejaejin/studio-site  (GitHub 아이디/저장소 이름)
+  repo: leejaejinstudio/Leejaejin-studio
   branch: main
-  base_url: https://YOUR-OAUTH-PROXY.example.com   # GitHub 로그인 중계 주소 (README 3단계)
+  base_url: https://sveltia-cms-auth.adammoon5158.workers.dev
   commit_messages:
     create: '새 항목 추가: {{collection}} / {{slug}}'
     update: '내용 수정: {{collection}} / {{slug}}'
